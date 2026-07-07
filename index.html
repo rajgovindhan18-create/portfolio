@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pushparaj G — Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0F1417;
+    --surface: #161D21;
+    --surface-2: #1D2528;
+    --line: #2A3438;
+    --ink: #E8EDE9;
+    --ink-dim: #93A19E;
+    --teal: #59D8C4;
+    --amber: #E8A33D;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  a{ color: inherit; text-decoration: none; }
+
+  /* contour background */
+  .contours{
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .tag{
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--teal);
+    text-transform: uppercase;
+  }
+
+  header, main, footer{ position: relative; z-index: 1; }
+
+  nav{
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5vw;
+    background: rgba(15,20,23,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    z-index: 10;
+  }
+  nav .logo{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+  }
+  nav .logo span{ color: var(--teal); }
+  nav ul{
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  nav ul li a{
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-dim);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav ul li a:hover{ color: var(--teal); }
+
+  /* HERO */
+  .hero{
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 5vw;
+    position: relative;
+  }
+  .hero .eyebrow{
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.4rem;
+  }
+  .hero .eyebrow .dot{
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 12px var(--teal);
+  }
+  h1.name{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3rem, 9vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+  h1.name .last{ color: var(--teal); }
+  .role{
+    font-family: var(--font-mono);
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: var(--ink-dim);
+    margin-top: 1.2rem;
+    max-width: 640px;
+  }
+  .role .cursor{
+    display:inline-block; width:9px; height:1.1em; background:var(--amber);
+    margin-left: 4px; vertical-align: -0.15em;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero-meta{
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+  .hero-meta div{ display:flex; flex-direction:column; gap: 0.3rem; }
+  .hero-meta .k{ font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-dim); text-transform:uppercase; letter-spacing:0.1em; }
+  .hero-meta .v{ font-family: var(--font-body); font-size: 0.95rem; }
+  .hero-meta .v a:hover{ color: var(--teal); }
+
+  section{ padding: 6rem 5vw; border-top: 1px solid var(--line); }
+  .section-head{
+    display:flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .section-head .idx{
+    font-family: var(--font-mono);
+    color: var(--teal);
+    font-size: 0.85rem;
+  }
+  .section-head h2{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    letter-spacing: -0.01em;
+  }
+
+  /* PROFILE */
+  .profile-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+  .profile-text p{
+    font-size: 1.05rem;
+    color: var(--ink);
+    max-width: 60ch;
+  }
+  .profile-text p + p{ margin-top: 1rem; }
+  .coord-block{
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-dim);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 1.4rem;
+    border-radius: 6px;
+    align-self: start;
+  }
+  .coord-block .row{ display:flex; justify-content: space-between; padding: 0.35rem 0; border-bottom: 1px dashed var(--line); }
+  .coord-block .row:last-child{ border-bottom: none; }
+  .coord-block .row .l{ color: var(--ink-dim); }
+  .coord-block .row .r{ color: var(--teal); }
+
+  /* SKILLS */
+  .skills-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.2rem;
+  }
+  .skill-card{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover{ border-color: var(--teal); transform: translateY(-3px); }
+  .skill-card .cat{
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--amber);
+    margin-bottom: 0.8rem;
+    display:block;
+  }
+  .chip-row{ display:flex; flex-wrap:wrap; gap: 0.5rem; }
+  .chip{
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--ink);
+  }
+
+  /* PROJECTS */
+  .projects{
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .project{
+    background: var(--surface);
+    padding: 2.2rem;
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 2rem;
+  }
+  .project .pnum{
+    font-family: var(--font-mono);
+    color: var(--ink-dim);
+    font-size: 0.8rem;
+  }
+  .project h3{
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+  }
+  .project ul{ padding-left: 1.1rem; color: var(--ink-dim); }
+  .project ul li{ margin-bottom: 0.4rem; font-size: 0.95rem; }
+  .project ul li::marker{ color: var(--teal); }
+
+  /* EXPERIENCE / TIMELINE (real chronology so numbering/line is justified) */
+  .timeline{ position: relative; padding-left: 2.4rem; }
+  .timeline::before{
+    content:'';
+    position: absolute;
+    left: 6px; top: 6px; bottom: 6px;
+    width: 1px;
+    background: linear-gradient(var(--teal), transparent);
+  }
+  .tl-item{ position: relative; margin-bottom: 2.6rem; }
+  .tl-item::before{
+    content:'';
+    position: absolute;
+    left: -2.4rem; top: 0.35rem;
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--teal);
+  }
+  .tl-item .when{ font-family: var(--font-mono); color: var(--amber); font-size: 0.78rem; letter-spacing: 0.04em; }
+  .tl-item h3{ font-family: var(--font-display); font-size: 1.25rem; margin: 0.4rem 0 0.7rem; }
+  .tl-item p, .tl-item ul{ color: var(--ink-dim); font-size: 0.95rem; }
+  .tl-item ul{ padding-left: 1.1rem; }
+  .tl-item ul li::marker{ color: var(--teal); }
+
+  /* EDUCATION / CERTS / ACHIEVEMENTS grid */
+  .info-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .info-card{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1.6rem;
+  }
+  .info-card .cat{
+    font-family: var(--font-mono);
+    color: var(--amber);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display:block;
+    margin-bottom: 0.7rem;
+  }
+  .info-card h4{ font-family: var(--font-display); font-size: 1.05rem; margin-bottom: 0.3rem; }
+  .info-card p{ color: var(--ink-dim); font-size: 0.88rem; }
+
+  footer{
+    padding: 4rem 5vw;
+    text-align: center;
+    border-top: 1px solid var(--line);
+  }
+  footer .big{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 6vw, 4rem);
+    margin-bottom: 1.2rem;
+  }
+  footer .big span{ color: var(--teal); }
+  footer .contacts{
+    display:flex; justify-content:center; gap: 2rem; flex-wrap: wrap;
+    font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-dim);
+    margin-top: 1rem;
+  }
+  footer .contacts a:hover{ color: var(--teal); }
+  footer .sig{
+    margin-top: 3rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--line);
+  }
+
+  @media (max-width: 760px){
+    .profile-grid, .project, .info-grid{ grid-template-columns: 1fr; }
+    nav ul{ gap: 1rem; }
+    nav ul li:nth-child(n+4){ display:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg class="contours" viewBox="0 0 1200 1600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#59D8C4" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#59D8C4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#fade)" stroke-width="1">
+    <path d="M -100 300 Q 300 200 600 320 T 1300 280"/>
+    <path d="M -100 380 Q 320 260 620 400 T 1300 360"/>
+    <path d="M -100 460 Q 340 330 640 470 T 1300 430"/>
+    <path d="M -100 540 Q 360 400 660 540 T 1300 500"/>
+    <path d="M -100 620 Q 380 470 680 610 T 1300 570"/>
+    <path d="M -100 700 Q 400 540 700 680 T 1300 640"/>
+    <path d="M -100 900 Q 300 820 650 920 T 1300 880"/>
+    <path d="M -100 980 Q 320 890 670 990 T 1300 950"/>
+    <path d="M -100 1060 Q 340 960 690 1060 T 1300 1020"/>
+  </g>
+</svg>
+
+<nav>
+  <div class="logo">PUSHPARAJ<span>.G</span></div>
+  <ul>
+    <li><a href="#profile">Profile</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow"><span class="dot"></span><span class="tag">Lat 13.0827° N · Lon 80.2707° E · Chennai</span></div>
+  <h1 class="name">PUSHPARAJ<br><span class="last">G.</span></h1>
+  <p class="role">Python Software Developer building REST APIs with FastAPI and scalable React applications<span class="cursor"></span></p>
+  <div class="hero-meta">
+    <div><span class="k">Phone</span><span class="v"><a href="tel:9345727676">9345727676</a></span></div>
+    <div><span class="k">Email</span><span class="v"><a href="mailto:rajgovindhan18@gmail.com">rajgovindhan18@gmail.com</a></span></div>
+    <div><span class="k">LinkedIn</span><span class="v"><a href="https://linkedin.com/in/pushparaj-g-378502201" target="_blank">pushparaj-g-378502201</a></span></div>
+    <div><span class="k">GitHub</span><span class="v"><a href="https://github.com/rajgovindhan18-create" target="_blank">rajgovindhan18-create</a></span></div>
+    <div><span class="k">HackerRank</span><span class="v"><a href="https://www.hackerrank.com/profile/rajgovindhan18" target="_blank">rajgovindhan18</a></span></div>
+  </div>
+</header>
+
+<main>
+
+  <section id="profile">
+    <div class="section-head"><span class="idx">01</span><h2>Profile</h2></div>
+    <div class="profile-grid">
+      <div class="profile-text">
+        <p>Python Software Developer with hands-on experience building REST APIs using FastAPI and developing responsive React applications. Strong foundation in Python, SQL, OOP, and DBMS.</p>
+        <p>Professional experience handling spatial data and collaborating in production environments — passionate about backend development and scalable web applications.</p>
+      </div>
+      <div class="coord-block">
+        <div class="row"><span class="l">ROLE</span><span class="r">Software Developer</span></div>
+        <div class="row"><span class="l">FOCUS</span><span class="r">Backend / REST APIs</span></div>
+        <div class="row"><span class="l">STATUS</span><span class="r">Open to entry-level roles</span></div>
+        <div class="row"><span class="l">BASED IN</span><span class="r">Chennai, IN</span></div>
+        <div class="row"><span class="l">LANGUAGES</span><span class="r">English, Tamil</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head"><span class="idx">02</span><h2>Skills</h2></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <span class="cat">Frontend</span>
+        <div class="chip-row">
+          <span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">Bootstrap</span><span class="chip">React.js</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="cat">Backend</span>
+        <div class="chip-row">
+          <span class="chip">Python</span><span class="chip">FastAPI</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="cat">Database</span>
+        <div class="chip-row">
+          <span class="chip">MySQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="cat">Programming</span>
+        <div class="chip-row">
+          <span class="chip">C</span><span class="chip">C++</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="cat">Tools</span>
+        <div class="chip-row">
+          <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="cat">Concepts</span>
+        <div class="chip-row">
+          <span class="chip">OOPs</span><span class="chip">REST APIs</span><span class="chip">DBMS</span><span class="chip">SDLC</span><span class="chip">Web Dev</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head"><span class="idx">03</span><h2>Projects</h2></div>
+    <div class="projects">
+      <div class="project">
+        <span class="pnum">P.01</span>
+        <div>
+          <h3>E-Commerce Web Application</h3>
+          <ul>
+            <li>Developed an online shopping platform using React.js (frontend) and Python (backend)</li>
+            <li>Implemented user authentication, product management, and cart &amp; checkout system</li>
+            <li>Built and integrated REST APIs for seamless communication between frontend and backend</li>
+          </ul>
+        </div>
+      </div>
+      <div class="project">
+        <span class="pnum">P.02</span>
+        <div>
+          <h3>Portfolio Website</h3>
+          <ul>
+            <li>Developed a responsive portfolio website using React.js</li>
+            <li>Showcased projects, skills, and contact information</li>
+            <li>Implemented modern UI design and smooth navigation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-head"><span class="idx">04</span><h2>Experience</h2></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="when">JUNE 2024 — PRESENT</span>
+        <h3>LiDAR Analyst · EDR Continuous Information Pvt Ltd, Chennai</h3>
+        <ul>
+          <li>Processed large-scale LiDAR datasets for mapping applications</li>
+          <li>Improved spatial data quality through validation and error correction</li>
+          <li>Collaborated with cross-functional teams to deliver projects on schedule</li>
+          <li>Automated repetitive data processing tasks where applicable</li>
+          <li>Maintained high data accuracy while meeting production deadlines</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-head"><span class="idx">05</span><h2>Education &amp; More</h2></div>
+    <div class="info-grid">
+      <div class="info-card">
+        <span class="cat">Education</span>
+        <h4>Bannari Amman Institute of Technology</h4>
+        <p>B.E. Electronics &amp; Communication Engineering<br>2020 – 2024 · 7.2 CGPA</p>
+      </div>
+      <div class="info-card">
+        <span class="cat">Certification</span>
+        <h4>Full Stack Development with Python</h4>
+        <p>Besant Technologies<br>Feb 2026 – Jun 2026</p>
+      </div>
+      <div class="info-card">
+        <span class="cat">Achievement</span>
+        <h4>Hackaversum Hackathon</h4>
+        <p>Finalist · 2022</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="big">LET'S <span>BUILD</span> SOMETHING.</div>
+  <div class="contacts">
+    <a href="mailto:rajgovindhan18@gmail.com">rajgovindhan18@gmail.com</a>
+    <a href="tel:9345727676">9345727676</a>
+    <a href="https://linkedin.com/in/pushparaj-g-378502201" target="_blank">LinkedIn</a>
+    <a href="https://github.com/rajgovindhan18-create" target="_blank">GitHub</a>
+    <a href="https://www.hackerrank.com/profile/rajgovindhan18" target="_blank">HackerRank</a>
+  </div>
+  <div class="sig">© 2026 PUSHPARAJ G — COORDINATES LOGGED, PROJECTS SHIPPED.</div>
+</footer>
+
+</body>
+</html>
